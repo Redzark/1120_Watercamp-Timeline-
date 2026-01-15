@@ -3,16 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RoK Hero's Anthem Schedule</title>
+    <title>RoK Hero's Anthem Schedule (Dark)</title>
     <style>
         :root {
-            --bg-color: #f5f7fa;
-            --report-bg: #ffffff;
-            --text-main: #2c3e50;
-            --text-sub: #7f8c8d;
-            --accent-blue: #2980b9;
-            --accent-red: #c0392b;
-            --border-color: #e1e4e8;
+            /* 다크 모드 컬러 팔레트 */
+            --bg-color: #0f0f13;       /* 배경: 아주 어두운 남색 */
+            --report-bg: #1e1e24;      /* 컨테이너: 어두운 회색 */
+            --text-main: #e0e6ed;      /* 본문: 밝은 회색 */
+            --text-sub: #aab2bd;       /* 보조: 중간 회색 */
+            --accent-blue: #4db6ac;    /* 강조: 민트 블루 */
+            --accent-red: #ff5252;     /* 강조: 형광 레드 */
+            --border-color: #32323e;   /* 테두리 색 */
+            --card-bg: #25252d;        /* 카드 배경 */
+            --highlight-bg: #2c3e50;   /* 강조 행 배경 */
         }
 
         body {
@@ -29,13 +32,14 @@
             margin: 0 auto;
             background: var(--report-bg);
             padding: 40px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* 그림자 진하게 */
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
         }
 
         /* Header */
         header {
-            border-bottom: 2px solid var(--text-main);
+            border-bottom: 2px solid var(--border-color);
             padding-bottom: 20px;
             margin-bottom: 30px;
             display: flex;
@@ -49,6 +53,7 @@
             font-size: 28px;
             font-weight: 700;
             letter-spacing: -0.5px;
+            color: #ffffff;
         }
 
         .sub-header {
@@ -57,35 +62,37 @@
             text-align: right;
         }
 
-        /* Critical Card (Gate 4) */
+        /* Critical Card (Gate 4) - Dark Red Theme */
         .critical-card {
-            background: linear-gradient(135deg, #fff 0%, #fef9f9 100%);
-            border: 1px solid #fadbd8;
+            background: linear-gradient(135deg, rgba(198, 40, 40, 0.15) 0%, var(--card-bg) 100%);
+            border: 1px solid rgba(255, 82, 82, 0.3);
             border-left: 5px solid var(--accent-red);
-            padding: 20px;
+            padding: 25px;
             margin-bottom: 30px;
-            border-radius: 4px;
+            border-radius: 8px;
         }
 
         .card-title {
             font-size: 14px;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             color: var(--accent-red);
             font-weight: bold;
             margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 82, 82, 0.3); /* 네온 효과 */
         }
 
         .big-timer {
-            font-size: 32px;
+            font-size: 36px;
             font-weight: 800;
             font-variant-numeric: tabular-nums;
+            color: #ffffff;
         }
 
         .target-time {
             font-size: 14px;
             color: var(--text-sub);
-            margin-top: 5px;
+            margin-top: 8px;
         }
 
         /* Dashboard Grid */
@@ -97,10 +104,10 @@
         }
 
         .dash-item {
-            background: #fff;
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
             padding: 20px;
-            border-radius: 4px;
+            border-radius: 8px;
         }
         
         .dash-item h3 {
@@ -115,8 +122,9 @@
             font-weight: 700;
             margin-bottom: 15px;
             padding-left: 10px;
-            border-left: 4px solid var(--text-main);
+            border-left: 4px solid var(--accent-blue);
             margin-top: 40px;
+            color: #ffffff;
         }
 
         table {
@@ -127,16 +135,23 @@
         }
 
         th {
-            background-color: #f8f9fa;
+            background-color: #2c2c36;
+            color: #ffffff;
             font-weight: 600;
             text-align: left;
-            padding: 12px;
+            padding: 14px;
             border-bottom: 2px solid var(--border-color);
         }
 
         td {
-            padding: 12px;
+            padding: 14px;
             border-bottom: 1px solid var(--border-color);
+            color: var(--text-sub);
+        }
+        
+        /* 테이블 내용 텍스트 밝게 */
+        td strong {
+            color: var(--text-main);
         }
 
         tr:last-child td {
@@ -144,27 +159,33 @@
         }
 
         .row-highlight {
-            background-color: #ebf5fb;
-            font-weight: bold;
+            background-color: rgba(77, 182, 172, 0.1); /* 민트색 투명 배경 */
+            border-left: 3px solid var(--accent-blue);
         }
         
         .status-badge {
             display: inline-block;
-            padding: 4px 8px;
+            padding: 4px 10px;
             border-radius: 12px;
             font-size: 11px;
             font-weight: bold;
-            color: white;
+            color: #0f0f13;
         }
-        .bg-green { background-color: #27ae60; }
-        .bg-gray { background-color: #95a5a6; }
-        .bg-blue { background-color: #2980b9; }
+        .bg-green { background-color: #69f0ae; } /* 밝은 형광 녹색 */
+        .bg-gray { background-color: #546e7a; color: #cfd8dc; }
+        .bg-blue { background-color: #40c4ff; } /* 밝은 형광 파랑 */
+
+        /* 스크롤바 커스텀 (다크모드용) */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: #444; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #666; }
 
         @media (max-width: 600px) {
             .dashboard { grid-template-columns: 1fr; }
             .container { padding: 20px; }
             h1 { font-size: 22px; }
-            .big-timer { font-size: 24px; }
+            .big-timer { font-size: 28px; }
         }
     </style>
 </head>
@@ -173,12 +194,12 @@
 <div class="container">
     <header>
         <div>
-            <h1>PROJECT: HERO'S ANTHEM</h1>
-            <div style="font-size: 14px; color: var(--text-sub); margin-top: 5px;">Operational Timeline & Analysis</div>
+            <h1>HERO'S ANTHEM OPS</h1>
+            <div style="font-size: 14px; color: var(--text-sub); margin-top: 5px;">Tactical Timeline & Analysis</div>
         </div>
         <div class="sub-header">
             Current Time<br>
-            <span id="currentTimeKST">Loading...</span> (KST)<br>
+            <span id="currentTimeKST" style="color:var(--text-main)">Loading...</span> (KST)<br>
             <span id="currentTimeUTC">Loading...</span> (UTC)
         </div>
     </header>
@@ -187,21 +208,21 @@
         <div class="card-title">⚠️ CRITICAL MILESTONE : GATE 4 (4관문)</div>
         <div class="big-timer" id="gate4Countdown">--:--:--:--</div>
         <div class="target-time">
-            Target: <span id="gate4TargetKST"></span> (KST) / <span id="gate4TargetUTC"></span> (UTC)
+            Target: <span id="gate4TargetKST" style="color:#fff"></span> (KST) / <span id="gate4TargetUTC"></span> (UTC)
         </div>
     </div>
 
     <div class="dashboard">
         <div class="dash-item">
             <h3>🏛️ ANCIENT RUINS (고대의 폐허)</h3>
-            <div style="font-size:13px; color:#7f8c8d; margin-bottom:5px;">Current Status</div>
-            <div id="ruinsStatus" style="font-size: 20px; font-weight: bold;">Calculating...</div>
+            <div style="font-size:13px; color:var(--text-sub); margin-bottom:5px;">Current Status</div>
+            <div id="ruinsStatus" style="font-size: 20px; font-weight: bold; color: var(--text-main);">Calculating...</div>
         </div>
         <div class="dash-item">
             <h3>⏳ NEXT RUINS (다음 폐허)</h3>
-            <div style="font-size:13px; color:#7f8c8d; margin-bottom:5px;">Countdown</div>
+            <div style="font-size:13px; color:var(--text-sub); margin-bottom:5px;">Countdown</div>
             <div id="ruinsCountdown" style="font-size: 20px; font-weight: bold; color: var(--accent-blue);">--:--:--</div>
-            <div id="nextRuinsTime" style="font-size: 12px; margin-top: 5px;"></div>
+            <div id="nextRuinsTime" style="font-size: 12px; margin-top: 5px; color: var(--text-sub);"></div>
         </div>
     </div>
 
@@ -222,7 +243,7 @@
     </div>
 
     <div class="section-title">RUINS SCHEDULE (폐허 시간표)</div>
-    <div style="overflow-x: auto; max-height: 400px; overflow-y: auto; border: 1px solid #eee;">
+    <div style="overflow-x: auto; max-height: 400px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 4px;">
         <table id="ruinsTable">
             <thead>
                 <tr>
@@ -239,8 +260,7 @@
 </div>
 
 <script>
-    // --- CONFIGURATION (Based on User Images) ---
-    // 현재 연도를 2026년으로 가정합니다. (이미지의 1월 22일, 26일 등 고려)
+    // --- CONFIGURATION ---
     const YEAR = 2026; 
 
     const chronicleData = [
@@ -252,7 +272,7 @@
         { nameKr: "고대의 폐허 개방", nameEn: "Ancient Ruins Open", date: "01-26", time: "21:00" },
         { nameKr: "징벌", nameEn: "Punishment", date: "01-27", time: "09:00" },
         { nameKr: "복수", nameEn: "Vengeance", date: "01-29", time: "09:00" },
-        { nameKr: "4관문 일부개방", nameEn: "Gate 4 (Partial Open)", date: "01-29", time: "22:00", highlight: true }, // Critical
+        { nameKr: "4관문 일부개방", nameEn: "Gate 4 (Partial Open)", date: "01-29", time: "22:00", highlight: true }, 
         { nameKr: "먹구름", nameEn: "Dark Clouds", date: "01-31", time: "09:00" },
         { nameKr: "성전 개방", nameEn: "Holy Land Open", date: "01-31", time: "21:00" },
         { nameKr: "순례 (12야도 오픈)", nameEn: "Pilgrimage (Zone 12)", date: "02-02", time: "09:00" },
@@ -262,9 +282,6 @@
         { nameKr: "전진", nameEn: "Advance", date: "02-07", time: "09:00" }
     ];
 
-    // Ruins: Start Time + 40 hours interval loop logic
-    // Image 1: 01-26 21:00
-    // Image 2: 01-28 13:00 (which is +40 hours)
     const ruinsStartDateStr = `${YEAR}-01-26T21:00:00`;
     const ruinsIntervalHours = 40;
     const totalRuinsRounds = 28;
@@ -313,7 +330,7 @@
             const t = getTimeRemaining(gate4Date);
             if (t.total <= 0) {
                 document.getElementById('gate4Countdown').innerText = "OPENED";
-                document.getElementById('gate4Countdown').style.color = "#27ae60";
+                document.getElementById('gate4Countdown').style.color = "#69f0ae"; // Green
             } else {
                 document.getElementById('gate4Countdown').innerText = 
                     `${t.days}d ${t.hours}h ${t.minutes}m ${t.seconds}s`;
@@ -327,50 +344,42 @@
             const row = chronTable.insertRow();
             if (item.highlight) row.classList.add('row-highlight');
             
-            // Status Logic
             let status = "";
             if (now > itemDate) status = `<span class="status-badge bg-gray">DONE</span>`;
             else status = `<span class="status-badge bg-blue">UPCOMING</span>`;
 
             row.innerHTML = `
-                <td><strong>${item.nameKr}</strong><br><span style="color:#7f8c8d; font-size:12px;">${item.nameEn}</span></td>
+                <td><strong>${item.nameKr}</strong><br><span style="color:var(--text-sub); font-size:12px;">${item.nameEn}</span></td>
                 <td>${formatTime(itemDate, 'Asia/Seoul')}</td>
                 <td>${formatTime(itemDate, 'UTC')}</td>
                 <td>${status}</td>
             `;
         });
 
-        // 4. Ruins Logic (Auto Generate & Find Next)
+        // 4. Ruins Logic
         const ruinsTable = document.getElementById('ruinsTable').getElementsByTagName('tbody')[0];
         let nextRuinsFound = false;
-        let ruinsStart = new Date(ruinsStartDateStr); // KST assumed based on user context, but ISO string needs offset if local.
-        // Correction: Creating date object from "2026-01-26T21:00:00" creates it in local time of browser usually. 
-        // Let's force it to be treated as KST input.
-        // Simpler way: Create UTC date then subtract 9 hours to get KST point-in-time
-        ruinsStart = new Date(Date.UTC(YEAR, 0, 26, 12, 0, 0)); // 21:00 KST is 12:00 UTC
+        let ruinsStart = new Date(Date.UTC(YEAR, 0, 26, 12, 0, 0)); // 01-26 21:00 KST
 
         for (let i = 1; i <= totalRuinsRounds; i++) {
             const roundDate = new Date(ruinsStart.getTime() + (i - 1) * ruinsIntervalHours * 60 * 60 * 1000);
             const row = ruinsTable.insertRow();
             
-            // Check if this is the next round
             let note = "";
             const isPast = now > roundDate;
             const isNext = !isPast && !nextRuinsFound;
 
             if (isPast) {
                 note = `<span class="status-badge bg-gray">END</span>`;
-                row.style.opacity = "0.5";
+                row.style.opacity = "0.4";
             } else if (isNext) {
                 note = `<span class="status-badge bg-green">NEXT ROUND</span>`;
                 row.classList.add('row-highlight');
                 nextRuinsFound = true;
 
-                // Update Dashboard
-                document.getElementById('ruinsStatus').innerText = `Waiting for Round ${i}`;
+                document.getElementById('ruinsStatus').innerText = `Round ${i} Standby`;
                 document.getElementById('nextRuinsTime').innerText = `Target: ${formatTime(roundDate, 'Asia/Seoul')} (KST)`;
                 
-                // Dashboard Timer
                 setInterval(() => {
                     const rt = getTimeRemaining(roundDate);
                     if (rt.total <= 0) {
@@ -383,7 +392,7 @@
             }
 
             row.innerHTML = `
-                <td>Round ${i} (제${i}회차)</td>
+                <td><span style="color:var(--text-main)">Round ${i}</span></td>
                 <td>${formatTime(roundDate, 'Asia/Seoul')}</td>
                 <td>${formatTime(roundDate, 'UTC')}</td>
                 <td>${note}</td>
