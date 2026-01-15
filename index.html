@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoK Hero's Anthem Schedule</title>
+    <style>
+        :root {
+            --bg-color: #f5f7fa;
+            --report-bg: #ffffff;
+            --text-main: #2c3e50;
+            --text-sub: #7f8c8d;
+            --accent-blue: #2980b9;
+            --accent-red: #c0392b;
+            --border-color: #e1e4e8;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--report-bg);
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border-radius: 8px;
+        }
+
+        /* Header */
+        header {
+            border-bottom: 2px solid var(--text-main);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .sub-header {
+            font-size: 14px;
+            color: var(--text-sub);
+            text-align: right;
+        }
+
+        /* Critical Card (Gate 4) */
+        .critical-card {
+            background: linear-gradient(135deg, #fff 0%, #fef9f9 100%);
+            border: 1px solid #fadbd8;
+            border-left: 5px solid var(--accent-red);
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-red);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .big-timer {
+            font-size: 32px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .target-time {
+            font-size: 14px;
+            color: var(--text-sub);
+            margin-top: 5px;
+        }
+
+        /* Dashboard Grid */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .dash-item {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 4px;
+        }
+        
+        .dash-item h3 {
+            margin-top: 0;
+            font-size: 16px;
+            color: var(--accent-blue);
+        }
+
+        /* Tables */
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid var(--text-main);
+            margin-top: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            text-align: left;
+            padding: 12px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .row-highlight {
+            background-color: #ebf5fb;
+            font-weight: bold;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            color: white;
+        }
+        .bg-green { background-color: #27ae60; }
+        .bg-gray { background-color: #95a5a6; }
+        .bg-blue { background-color: #2980b9; }
+
+        @media (max-width: 600px) {
+            .dashboard { grid-template-columns: 1fr; }
+            .container { padding: 20px; }
+            h1 { font-size: 22px; }
+            .big-timer { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div>
+            <h1>PROJECT: HERO'S ANTHEM</h1>
+            <div style="font-size: 14px; color: var(--text-sub); margin-top: 5px;">Operational Timeline & Analysis</div>
+        </div>
+        <div class="sub-header">
+            Current Time<br>
+            <span id="currentTimeKST">Loading...</span> (KST)<br>
+            <span id="currentTimeUTC">Loading...</span> (UTC)
+        </div>
+    </header>
+
+    <div class="critical-card">
+        <div class="card-title">⚠️ CRITICAL MILESTONE : GATE 4 (4관문)</div>
+        <div class="big-timer" id="gate4Countdown">--:--:--:--</div>
+        <div class="target-time">
+            Target: <span id="gate4TargetKST"></span> (KST) / <span id="gate4TargetUTC"></span> (UTC)
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="dash-item">
+            <h3>🏛️ ANCIENT RUINS (고대의 폐허)</h3>
+            <div style="font-size:13px; color:#7f8c8d; margin-bottom:5px;">Current Status</div>
+            <div id="ruinsStatus" style="font-size: 20px; font-weight: bold;">Calculating...</div>
+        </div>
+        <div class="dash-item">
+            <h3>⏳ NEXT RUINS (다음 폐허)</h3>
+            <div style="font-size:13px; color:#7f8c8d; margin-bottom:5px;">Countdown</div>
+            <div id="ruinsCountdown" style="font-size: 20px; font-weight: bold; color: var(--accent-blue);">--:--:--</div>
+            <div id="nextRuinsTime" style="font-size: 12px; margin-top: 5px;"></div>
+        </div>
+    </div>
+
+    <div class="section-title">CHRONICLE TIMELINE (연대기)</div>
+    <div style="overflow-x: auto;">
+        <table id="chronicleTable">
+            <thead>
+                <tr>
+                    <th>Event Name (KOR/ENG)</th>
+                    <th>KST (Korea)</th>
+                    <th>UTC (Global)</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+    </div>
+
+    <div class="section-title">RUINS SCHEDULE (폐허 시간표)</div>
+    <div style="overflow-x: auto; max-height: 400px; overflow-y: auto; border: 1px solid #eee;">
+        <table id="ruinsTable">
+            <thead>
+                <tr>
+                    <th>Round (회차)</th>
+                    <th>KST Time</th>
+                    <th>UTC Time</th>
+                    <th>Note</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // --- CONFIGURATION (Based on User Images) ---
+    // 현재 연도를 2026년으로 가정합니다. (이미지의 1월 22일, 26일 등 고려)
+    const YEAR = 2026; 
+
+    const chronicleData = [
+        { nameKr: "첫걸음", nameEn: "First Steps", date: "01-22", time: "09:00" },
+        { nameKr: "원정군 주둔지 개방", nameEn: "Expedition Camp", date: "01-22", time: "21:00" },
+        { nameKr: "눈에는 눈", nameEn: "Eye for an Eye", date: "01-24", time: "09:00" },
+        { nameKr: "진영 요새 개방", nameEn: "Camp Fortress", date: "01-24", time: "21:00" },
+        { nameKr: "요지의 전쟁", nameEn: "Battle of Key Points", date: "01-26", time: "09:00" },
+        { nameKr: "고대의 폐허 개방", nameEn: "Ancient Ruins Open", date: "01-26", time: "21:00" },
+        { nameKr: "징벌", nameEn: "Punishment", date: "01-27", time: "09:00" },
+        { nameKr: "복수", nameEn: "Vengeance", date: "01-29", time: "09:00" },
+        { nameKr: "4관문 일부개방", nameEn: "Gate 4 (Partial Open)", date: "01-29", time: "22:00", highlight: true }, // Critical
+        { nameKr: "먹구름", nameEn: "Dark Clouds", date: "01-31", time: "09:00" },
+        { nameKr: "성전 개방", nameEn: "Holy Land Open", date: "01-31", time: "21:00" },
+        { nameKr: "순례 (12야도 오픈)", nameEn: "Pilgrimage (Zone 12)", date: "02-02", time: "09:00" },
+        { nameKr: "갈등과 분쟁 (군단+1)", nameEn: "Conflict (Legion+1)", date: "02-04", time: "09:00" },
+        { nameKr: "협력", nameEn: "Cooperation", date: "02-06", time: "09:00" },
+        { nameKr: "5관문 일부개방", nameEn: "Gate 5 (Partial Open)", date: "02-06", time: "22:00" },
+        { nameKr: "전진", nameEn: "Advance", date: "02-07", time: "09:00" }
+    ];
+
+    // Ruins: Start Time + 40 hours interval loop logic
+    // Image 1: 01-26 21:00
+    // Image 2: 01-28 13:00 (which is +40 hours)
+    const ruinsStartDateStr = `${YEAR}-01-26T21:00:00`;
+    const ruinsIntervalHours = 40;
+    const totalRuinsRounds = 28;
+
+    // --- HELPER FUNCTIONS ---
+    function parseDate(mmdd, hhmm) {
+        return new Date(`${YEAR}-${mmdd}T${hhmm}:00`);
+    }
+
+    function formatTime(date, timezone) {
+        return date.toLocaleString('en-US', { 
+            month: 'short', day: 'numeric', 
+            hour: '2-digit', minute: '2-digit', hour12: false,
+            timeZone: timezone 
+        });
+    }
+
+    function getTimeRemaining(endtime) {
+        const total = Date.parse(endtime) - Date.parse(new Date());
+        const seconds = Math.floor((total / 1000) % 60);
+        const minutes = Math.floor((total / 1000 / 60) % 60);
+        const hours = Math.floor((total / (1000 * 60 * 60)) % 24);
+        const days = Math.floor(total / (1000 * 60 * 60 * 24));
+        return { total, days, hours, minutes, seconds };
+    }
+
+    // --- RENDER LOGIC ---
+    function init() {
+        const now = new Date();
+        
+        // 1. Header Clocks
+        setInterval(() => {
+            const n = new Date();
+            document.getElementById('currentTimeKST').innerText = n.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' });
+            document.getElementById('currentTimeUTC').innerText = n.toLocaleString('en-US', { timeZone: 'UTC' });
+        }, 1000);
+
+        // 2. Gate 4 Logic
+        const gate4Event = chronicleData.find(e => e.highlight);
+        const gate4Date = parseDate(gate4Event.date, gate4Event.time);
+        
+        document.getElementById('gate4TargetKST').innerText = formatTime(gate4Date, 'Asia/Seoul');
+        document.getElementById('gate4TargetUTC').innerText = formatTime(gate4Date, 'UTC');
+
+        setInterval(() => {
+            const t = getTimeRemaining(gate4Date);
+            if (t.total <= 0) {
+                document.getElementById('gate4Countdown').innerText = "OPENED";
+                document.getElementById('gate4Countdown').style.color = "#27ae60";
+            } else {
+                document.getElementById('gate4Countdown').innerText = 
+                    `${t.days}d ${t.hours}h ${t.minutes}m ${t.seconds}s`;
+            }
+        }, 1000);
+
+        // 3. Chronicle Table
+        const chronTable = document.getElementById('chronicleTable').getElementsByTagName('tbody')[0];
+        chronicleData.forEach(item => {
+            const itemDate = parseDate(item.date, item.time);
+            const row = chronTable.insertRow();
+            if (item.highlight) row.classList.add('row-highlight');
+            
+            // Status Logic
+            let status = "";
+            if (now > itemDate) status = `<span class="status-badge bg-gray">DONE</span>`;
+            else status = `<span class="status-badge bg-blue">UPCOMING</span>`;
+
+            row.innerHTML = `
+                <td><strong>${item.nameKr}</strong><br><span style="color:#7f8c8d; font-size:12px;">${item.nameEn}</span></td>
+                <td>${formatTime(itemDate, 'Asia/Seoul')}</td>
+                <td>${formatTime(itemDate, 'UTC')}</td>
+                <td>${status}</td>
+            `;
+        });
+
+        // 4. Ruins Logic (Auto Generate & Find Next)
+        const ruinsTable = document.getElementById('ruinsTable').getElementsByTagName('tbody')[0];
+        let nextRuinsFound = false;
+        let ruinsStart = new Date(ruinsStartDateStr); // KST assumed based on user context, but ISO string needs offset if local.
+        // Correction: Creating date object from "2026-01-26T21:00:00" creates it in local time of browser usually. 
+        // Let's force it to be treated as KST input.
+        // Simpler way: Create UTC date then subtract 9 hours to get KST point-in-time
+        ruinsStart = new Date(Date.UTC(YEAR, 0, 26, 12, 0, 0)); // 21:00 KST is 12:00 UTC
+
+        for (let i = 1; i <= totalRuinsRounds; i++) {
+            const roundDate = new Date(ruinsStart.getTime() + (i - 1) * ruinsIntervalHours * 60 * 60 * 1000);
+            const row = ruinsTable.insertRow();
+            
+            // Check if this is the next round
+            let note = "";
+            const isPast = now > roundDate;
+            const isNext = !isPast && !nextRuinsFound;
+
+            if (isPast) {
+                note = `<span class="status-badge bg-gray">END</span>`;
+                row.style.opacity = "0.5";
+            } else if (isNext) {
+                note = `<span class="status-badge bg-green">NEXT ROUND</span>`;
+                row.classList.add('row-highlight');
+                nextRuinsFound = true;
+
+                // Update Dashboard
+                document.getElementById('ruinsStatus').innerText = `Waiting for Round ${i}`;
+                document.getElementById('nextRuinsTime').innerText = `Target: ${formatTime(roundDate, 'Asia/Seoul')} (KST)`;
+                
+                // Dashboard Timer
+                setInterval(() => {
+                    const rt = getTimeRemaining(roundDate);
+                    if (rt.total <= 0) {
+                         document.getElementById('ruinsCountdown').innerText = "OPEN!";
+                    } else {
+                        document.getElementById('ruinsCountdown').innerText = 
+                            `${rt.days}d ${rt.hours}h ${rt.minutes}m ${rt.seconds}s`;
+                    }
+                }, 1000);
+            }
+
+            row.innerHTML = `
+                <td>Round ${i} (제${i}회차)</td>
+                <td>${formatTime(roundDate, 'Asia/Seoul')}</td>
+                <td>${formatTime(roundDate, 'UTC')}</td>
+                <td>${note}</td>
+            `;
+        }
+    }
+
+    init();
+</script>
+
+</body>
+</html>
